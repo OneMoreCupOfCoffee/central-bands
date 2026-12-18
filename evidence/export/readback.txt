@@ -1,0 +1,94 @@
+def Review.allowed :
+  forall {V : Type 0} [inst._@.Question.2575585287._hygCtx._hyg.3 : PartialOrder V], Finset V → Nat → Sort 0 :=
+  fun {V : Type 0} [inst._@.Question.2575585287._hygCtx._hyg.3 : PartialOrder V] (s : Finset V) (h : Nat) =>
+  forall (t : Finset V),
+  (forall (x : V), Membership.mem t x → (forall (y : V), Membership.mem t y → Or (LE.le x y) (LE.le y x))) →
+  LE.le (Finset.card (Inter.inter t s)) h
+
+def Review.minimum :
+  forall {V : Type 0} [inst._@.Question.3665597661._hygCtx._hyg.3 : PartialOrder V]
+    [inst._@.Question.3665597661._hygCtx._hyg.6 : Fintype V],
+  (V → Real) → (V → Real) → Sort 0 :=
+  fun {V : Type 0} [inst._@.Question.3665597661._hygCtx._hyg.3 : PartialOrder V]
+    [inst._@.Question.3665597661._hygCtx._hyg.6 : Fintype V] (p Y : V → Real) =>
+  And (forall (x y : V), LT.lt x y → LE.le (HAdd.hAdd (Y x) (OfNat.ofNat 1)) (Y y))
+    (And (Eq (Finset.sum Finset.univ (fun (x : V) => HMul.hMul (p x) (Y x))) (OfNat.ofNat 0))
+      (forall (Z : V → Real),
+      (forall (x y : V), LT.lt x y → LE.le (HAdd.hAdd (Z x) (OfNat.ofNat 1)) (Z y)) → LE.le
+        (Finset.sum Finset.univ (fun (x : V) => HMul.hMul (p x) (HPow.hPow (Y x) (OfNat.ofNat 2))))
+        (Finset.sum Finset.univ
+          (fun (x : V) =>
+          HMul.hMul (p x)
+            (HPow.hPow (HSub.hSub (Z x) (Finset.sum Finset.univ (fun (t : V) => HMul.hMul (p t) (Z t))))
+              (OfNat.ofNat 2))))))
+
+def Review.question :
+  Sort 0 :=
+  forall (L : Real),
+  LE.le (OfNat.ofNat 1) L → Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (n : Nat),
+      LE.le C (Nat.cast n) → (forall (X : Fin n → Type 0)
+        [inst._@.Question.3494119511._hygCtx._hyg.59 : (forall (i : Fin n), PartialOrder (X i))]
+        [inst._@.Question.3494119511._hygCtx._hyg.68 : (forall (i : Fin n), Fintype (X i))],
+      (forall (i : Fin n), Exists (fun (x : X i) => Exists (fun (y : X i) => LT.lt x y))) → (forall (p :
+          (forall (i : Fin n), X i → Real)),
+      (forall (i : Fin n), Eq (Finset.sum Finset.univ (fun (x : X i) => p i x)) (OfNat.ofNat 1)) → (forall (i :
+            Fin n) (x : X i),
+        LE.le (HDiv.hDiv (OfNat.ofNat 1) L) (p i x)) →
+      Exists
+        (fun (Y : (forall (i : Fin n), X i → Real)) =>
+        And (forall (i : Fin n), Review.minimum (p i) (Y i))
+          (forall (h : Nat),
+          LT.lt (OfNat.ofNat 0) h → (let b : Finset (forall (i : Fin n), X i) :=
+            Finset.filter
+              (fun (x : (forall (i : Fin n), X i)) =>
+              And
+                (LE.le (HDiv.hDiv (Neg.neg (Nat.cast h)) (OfNat.ofNat 2))
+                  (Finset.sum Finset.univ (fun (i : Fin n) => Y i (x i))))
+                (LT.lt (Finset.sum Finset.univ (fun (i : Fin n) => Y i (x i)))
+                  (HDiv.hDiv (Nat.cast h) (OfNat.ofNat 2)))) Finset.univ;
+          And (Review.allowed b h)
+            (forall (s : Finset (forall (i : Fin n), X i)),
+            Review.allowed s h → LE.le
+              (Finset.sum s
+                (fun (x : (forall (i : Fin n), X i)) => Finset.prod Finset.univ (fun (i : Fin n) => p i (x i))))
+              (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv C (Nat.cast n)))
+                (Finset.sum b
+                  (fun (x : (forall (i : Fin n), X i)) =>
+                  Finset.prod Finset.univ (fun (i : Fin n) => p i (x i)))))))))))))
+
+def Bands.family :
+  forall {V : Type 0} [inst._@.Question.2575585287._hygCtx._hyg.3 : PartialOrder V], Finset V → Nat → Sort 0 :=
+  fun {V : Type 0} [inst._@.Families.1931188202._hygCtx._hyg.3 : PartialOrder V] (s : Finset V) (h : Nat) =>
+  forall (a : Finset V),
+  LE.le a s → Bands.chain a → LE.le (Finset.card a) h
+
+theorem Bands.weighted_central :
+  forall {ι : Type 0} [inst._@.CentralBands.1450586364._hygCtx._hyg.3 : Fintype ι] {X : ι → Type 0}
+    [inst._@.CentralBands.1450586364._hygCtx._hyg.9 : (forall (i : ι), Fintype (X i))]
+    [inst._@.CentralBands.1450586364._hygCtx._hyg.18 : (forall (i : ι), PartialOrder (X i))] (L : Real),
+  LE.le (OfNat.ofNat 1) L → (forall (p : (forall (i : ι), X i → Real))
+    (pos : (forall (i : ι) (x : X i), LT.lt (OfNat.ofNat 0) (p i x))),
+  (forall (i : ι), Eq (Finset.sum Finset.univ (fun (x : X i) => p i x)) (OfNat.ofNat 1)) → (forall (i : ι)
+      (x : X i),
+    LE.le (OfNat.ofNat 1) (HMul.hMul L (p i x))) →
+  LE.le (Bands.cutoff L) (Nat.cast (Bands.activeCount X)) → (forall (h : Nat),
+  LT.lt (OfNat.ofNat 0) h → And (Bands.family (Bands.center p _ h) h)
+    (forall (s : Finset (forall (i : ι), X i)),
+    Bands.family s h → LE.le
+      (Finset.sum s (fun (x : (forall (i : ι), X i)) => Finset.prod Finset.univ (fun (i : ι) => p i (x i))))
+      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (Bands.cutoff L) (Nat.cast (Bands.activeCount X))))
+        (Finset.sum (Bands.center p _ h)
+          (fun (x : (forall (i : ι), X i)) => Finset.prod Finset.univ (fun (i : ι) => p i (x i)))))))) :=
+  _
+
+theorem Review.certified : Review.question := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

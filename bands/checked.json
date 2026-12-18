@@ -1,0 +1,159 @@
+{
+  "time": "2026-12-17T13:07:41.302090-05:00",
+  "files": {
+    "Crossing.lean": {
+      "sha256": "f3aac5220e9da969022c148ab6d97661c68ba1c92503ee8a4c94700c91f7886f",
+      "checks": 6,
+      "output": "'Bands.gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.edge_charge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.antichain_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.across' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.crossing_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Multiplier.lean": {
+      "sha256": "4e1cd25329bc6173a880489a351d390dbf5c67ed830ef3ac18e0e984e6be4aa5",
+      "checks": 22,
+      "output": "'Bands.factor_compare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_compare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.factor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_prod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.factor_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.pref_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.pref_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.pref_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_end' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.factor_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_le_end' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.r_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.vertical_start' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.vertical_end' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.vertical_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.vertical_in' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "MinimumScore.lean": {
+      "sha256": "0542cd884f4a2a454867985ed320c006dca379caee56d1e7030aa25095a9a182",
+      "checks": 1,
+      "output": "'Bands.minimum_score' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "OptimalFlow.lean": {
+      "sha256": "725e4bad6cd19bf294627f3e939424efe68b9da3e074952003e9b69d96128729",
+      "checks": 3,
+      "output": "'Bands.optimal_flow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.feasible_direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.optimal_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Factor.lean": {
+      "sha256": "e7e1b8ecc3041c0917d824cfce255a3929913340083915fcf63acd6dd616c481",
+      "checks": 7,
+      "output": "'Bands.Factor.D_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.exists_K' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.exists_D' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.ofFlow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Families.lean": {
+      "sha256": "1f16a021d68d9b39f1944dcde531fc8c4e442f5963f123c8b3a777d04e5062a5",
+      "checks": 5,
+      "output": "'Bands.depth_attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.extend_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.weight_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "BoundedFactor.lean": {
+      "sha256": "97049dfa93d2e5bd6f0b8c7e90fea0b7959e67574bea8c4d8da3e89d9910ae95",
+      "checks": 10,
+      "output": "'Bands.Factor.energy_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.card_le_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.ideal_rise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.energy_le_centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.energy_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.energy_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.D_le_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.D_le_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.D_le_cube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Canonical.lean": {
+      "sha256": "4c8d6d894ca6a8e07878cf839dc13e5506235e7c80f380c3fe6caae43358b79a",
+      "checks": 5,
+      "output": "'Bands.score_rise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.score_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.score_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.variance_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "ProductFlow.lean": {
+      "sha256": "b8ab869d06d15de6322ba4ff5706ab8b44c0ef5490a7dc287fe109032cb9abf0",
+      "checks": 2,
+      "output": "'Bands.product_rise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.product_flow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "LowTail.lean": {
+      "sha256": "b87f46706bf20936263b835cb60eecd6e28137aee365d0f221da7c636086a8dc",
+      "checks": 3,
+      "output": "'Bands.prod_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.low_tail_exp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.low_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "OrderedValues.lean": {
+      "sha256": "f7f56f4a3ab02ec70b2e61606ec30accb07eb42e9bc685a30712d6619a0e6a7f",
+      "checks": 4,
+      "output": "'Bands.value_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.ordered_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.ordered_residual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.ordered_score' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "BandSum.lean": {
+      "sha256": "b5a6f14a0333c1f3a10384a26c7a8cfccc5eaecdbcdae4268d1aeb095bbdee3c",
+      "checks": 2,
+      "output": "'Bands.bandCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.band_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "LiftedFlow.lean": {
+      "sha256": "c5540014189939945c263629fb9501f08ef96122b270cff5c918cb2c47b5ed83",
+      "checks": 3,
+      "output": "'Bands.lifted_nn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.lifted_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.lifted_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Currents.lean": {
+      "sha256": "5e2c576ce5f4da7f327ea153fb430543ab327656cf6362ac31a6c35b74b5e5ce",
+      "checks": 5,
+      "output": "'Bands.v_out' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.v_in' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.h_out' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.h_in' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.actual_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Tiling.lean": {
+      "sha256": "dd84843d04ebd0ae8d6865c1a520ea85d4313bde80714dd08aa56b2e0cf60f84",
+      "checks": 4,
+      "output": "'Bands.window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.middle_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.tiling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.window_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Leakage.lean": {
+      "sha256": "dd9a9b69a3d16d1a17ffb7a05096104e158434db36bd4178511ed3a2c0ae186a",
+      "checks": 4,
+      "output": "'Bands.lifted_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.decay_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Response.lean": {
+      "sha256": "22b4634251fff4014c65fe42d33c5e2af3be93e0e4d738f222fd19623043a718",
+      "checks": 12,
+      "output": "'Bands.allowance_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.response_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.response_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.response' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.amplitude_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.bend_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.base_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.compare_bend' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.exp_increment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.compare_abs' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Clamp.lean": {
+      "sha256": "c81a1b31e3b3ed00d8e091b55e034cced22afb16cc509a67b5bb5f4d19000886",
+      "checks": 3,
+      "output": "'Bands.clip_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.clamp_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.net_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Regular.lean": {
+      "sha256": "a59334594c51a1684c64ef749ef9b208b0ad2063ea658a5fb6d11e349a367a2a",
+      "checks": 5,
+      "output": "'Bands.Regular.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.moment_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.large_height' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "LocalBudget.lean": {
+      "sha256": "c339e744c8036b699dcf416725e113fccde37d7c671674465e306c1121df9a78",
+      "checks": 5,
+      "output": "'Bands.Regular.floor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.bill_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.change_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "BandMass.lean": {
+      "sha256": "457cdbbca1126e7de4d41c2f7013ad21f98f483d9927656616ccf3384462d73f",
+      "checks": 6,
+      "output": "'Bands.Regular.band_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.band_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.rare_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.optimal_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.central' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.broad' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "GlobalBudget.lean": {
+      "sha256": "0e6a2356841208506939197590b858eedf9f983826577864af691bc42dab3925",
+      "checks": 6,
+      "output": "'Bands.Regular.charged' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.small_height' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.all_heights' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Regular.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.overhead_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.overhead_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Assembly.lean": {
+      "sha256": "5dc2a4297ab4b385dc874987333cf363eafe864d691173f12aa83e14fc6f0105",
+      "checks": 3,
+      "output": "'Bands.Factor.regular_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.active_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.capacity_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "CentralBands.lean": {
+      "sha256": "fc846f21f9c8785d53f8589e275fcb2e92f84efdafd22a324f92f52d745538c5",
+      "checks": 6,
+      "output": "'Bands.Factor.at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.Factor.by_active' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.band_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.cutoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.center_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.weighted_central' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Counting.lean": {
+      "sha256": "2d3f4b44ca7a5db152053af894c9e37bcb6823d3a14b6fe7b82170f85f2eb968",
+      "checks": 6,
+      "output": "'Bands.isH_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.active_all' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.flat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.flat_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.flat_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.counting' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Compression.lean": {
+      "sha256": "316b97f713612967a7c73c206e008a91956acba76bea8e24bc21535ab22881a7",
+      "checks": 2,
+      "output": "'Bands.rank_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bands.compression' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  },
+  "lean": "Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "mathlib": "<CUBE_MATHLIB>",
+  "options": [
+    "-j3",
+    "-DwarningAsError=true"
+  ],
+  "kernel": {
+    "checker": "53f1abd611a6f3733787794a4dcbc3a925963431d1a8479531f986a2e4f41903",
+    "lean": "a8040e2cab341c12116ab591fed9f761816f5f6b08554f6cc1680e86dfbba0a2",
+    "output": "replaying Compression\nreplaying Counting\nreplaying CentralBands\nreplaying Assembly\nreplaying GlobalBudget\nreplaying BandMass\nreplaying LocalBudget\nreplaying Regular\nreplaying Clamp\nreplaying Response\nreplaying Leakage\nreplaying Tiling\nreplaying Currents\nreplaying LiftedFlow\nreplaying BandSum\nreplaying OrderedValues\nreplaying LowTail\nreplaying ProductFlow\nreplaying Canonical\nreplaying BoundedFactor\nreplaying Families\nreplaying Factor\nreplaying OptimalFlow\nreplaying MinimumScore\nreplaying Multiplier\nreplaying Crossing\n",
+    "exit": 0
+  },
+  "tests": {
+    "script": "5a741194f6790343b2d2b493d01096784f035fe7f22bdba5a195bacb0622df93",
+    "data": "8967edaa56cc6bdf982e35a03e28a167c256d4fe0d86f5cb1f07517a03979626",
+    "output": "{'products': 19, 'cases': 135, 'even': 62, 'strict_gap': 7, 'max_scaled_gap': Fraction(3, 16), 'flow_cases': 26, 'brute_cases': 31}\n"
+  },
+  "asymmetric": {
+    "script": "1b00d8742292820a2db64881750f701736e2ec2b0aa53699f048c955ba014f4f",
+    "data": "d7a2f422dcb0140478dcbdb331ffb86de83c623b1cb901912d19c347a8ed6c4b",
+    "regenerated": "d7a2f422dcb0140478dcbdb331ffb86de83c623b1cb901912d19c347a8ed6c4b",
+    "output": "{\"products\": 32, \"pairs\": 38440, \"strict_gaps\": 28837, \"largest_scaled_gap\": {\"product\": \"star4\", \"n\": 1600, \"h\": 2, \"signed_value\": 0.299298155}, \"largest_abs_scaled_opt_normal_error\": {\"product\": \"periodic\", \"n\": 800, \"h\": 1, \"signed_value\": -0.118293885}, \"largest_abs_scaled_band_normal_error\": {\"product\": \"star4\", \"n\": 1600, \"h\": 2, \"signed_value\": -0.302262898}}\n"
+  },
+  "runner": "f0e5656829fce0a9dcacefdbdb0836e8fba2f0bbef64265012586fdc5355a04f"
+}

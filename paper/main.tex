@@ -1,0 +1,248 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,top=0.97in,bottom=0.94in,left=1in,right=1in,headheight=14pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{102E50}
+\definecolor{accent}{HTML}{175379}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Nicholas Beauchamp},pdftitle={A uniform central band estimate for products of finite probability orders}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\sffamily\footnotesize\color{ink}\textbf{BEAUCHAMP}\ \ / \ \ CENTRAL BANDS\hfill PREPRINT\ \ \textbar\ \ 18 DEC 2026}%
+\def\@oddfoot{\sffamily\footnotesize\color{ink}Probability and combinatorics\hfill \thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.3ex plus -0.4ex minus -0.2ex}{0.7ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.7ex plus -0.3ex minus -0.2ex}{0.5ex}{\normalfont\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\heading}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{2pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\begin{document}
+\heading{A uniform central band estimate for products\\of finite probability orders}
+{\large Nicholas Beauchamp}\hfill {\sffamily\small 18 December 2026}\par
+{\sffamily\small\href{https://orcid.org/0009-0003-4940-3863}{ORCID 0009-0003-4940-3863}}
+\par\medskip
+\textbf{Abstract.}
+How much probability can a family in a product of finite partially ordered sets carry if it meets every chain in at most \(h\) points?
+In each factor choose a centered score of minimum variance that increases by at least one at each strict comparison.
+We prove that the centered half-open band of width \(h\) in the sum of the scores attains the maximum within a relative factor \(1+O(1/n)\), uniformly over positive integers \(h\).
+The \(n\) factors may vary, provided each contains a strict comparison and the atom probabilities have a common positive lower bound.
+A flow on the product with an auxiliary chain gives the estimate.
+A five-point example shows that the error has the best possible order for this prescribed band.
+
+\section{A single choice of scores for every height}
+
+In the Boolean lattice, the middle levels furnish large families with few points on each chain. In an arbitrary product, two difficulties arise. A factor may have no rank function, and points that occupy similar positions in the order may have very different probabilities. Which points should count as the middle?
+
+A \emph{probability order} is a finite partially ordered set equipped with a strictly positive probability mass function. A \emph{representation} is a real function \(y\) satisfying
+\[
+ y(v)-y(u)\ge1\qquad\text{whenever }u<v.
+\]
+Among all representations, choose one of least variance and translate it to have mean zero. We call this the \emph{centered representation}. Section~\ref{sec:flow} proves existence and uniqueness.
+
+Let \(P=\prod_{i=1}^n P_i\) have the coordinatewise order and product law \(p(x)=\prod_i p_i(x_i)\).
+An \emph{\(h\)-family} meets each chain in at most \(h\) points. Write \(W_h\) for the largest probability of such a family. For the centered representations \(Y_i\) of the factors, put
+\[
+ Y(x)=\sum_iY_i(x_i),\qquad \mathcal B_h=\{x:-h/2\le Y(x)<h/2\},\qquad b_h=p(\mathcal B_h).
+\]
+
+\textbf{Theorem.} For every real \(L\ge1\) there exists a constant \(C=C(L)>0\) with the following property. Let \(n\ge C\) be an integer. Suppose that each \(P_i\) contains a pair \(u<v\) and that \(p_i(u)\ge1/L\) at every point of every factor. Then, simultaneously for all integers \(h\ge1\), the band \(\mathcal B_h\) is an \(h\)-family and
+\begin{equation}\label{eq:main}
+ b_h\le W_h\le (1+C/n)b_h .
+\end{equation}
+
+Along a chain, successive scores differ by at least one. Hence a half-open interval of length \(h\) contains scores from at most \(h\) members of the chain. This proves the first assertion and the lower bound. The choice of which endpoint to include fixes the band even when both endpoints carry mass.
+
+For instance, in the uniform Boolean lattice on four elements the coordinate scores are \(-1/2\) and \(1/2\), so \(Y(x)=|x|-2\). The band of width one selects the six pairs. At width two it selects the four singletons and the six pairs, leaving the triples at the excluded endpoint.
+
+\newpage
+\section{Minimum variance and flow}\label{sec:flow}
+
+\subsection{Background and plan of proof}
+
+Engel and Kuzjurin~\cite{EK} obtained a leading asymptotic for unweighted products of varying bounded-size non-antichain factors when \(h=o(\sqrt n)\). Their proof of Theorem~A already uses a centered band of width \(h\) in a sum of optimal representations. They also studied the ratio of the maximum antichain size to the size of a largest level defined by chain length~\cite{EK85}. Engel~\cite{E86,E97} developed the flow method for antichains, including the weighted case for powers of a fixed order.
+
+Our comparison in~\eqref{eq:main} is with the actual probability of a specified band. For instance, when \(h\) is comparable to the standard deviation of \(Y\), the mass of this band can differ substantially from \(h\) times the mass of a central unit interval. We will estimate all heights by adjoining a chain of \(h\) points and constructing a flow on the resulting order. Adjusting the flow to the position on this chain will control the error uniformly in \(h\).
+
+\subsection{Flow on a factor}
+
+In factor \(i\), minimize \(\frac12\sum_u p_i(u)y(u)^2\) over all representations. The function \(u\mapsto|\{v:v\le u\}|\) is feasible, since principal ideals grow strictly along chains. The feasible set is closed and convex, and the objective is strictly convex and coercive. The unique minimizer \(Y_i\) has mean zero, since subtracting the mean preserves feasibility and decreases the objective unless the mean already vanishes. The same observation applied to any competitor gives minimum variance.
+
+There are nonnegative amounts \(f_i(u,v)\) on strict comparisons \(u<v\) such that
+\begin{equation}\label{eq:factor}
+ \sum_{v<u}f_i(v,u)-\sum_{v>u}f_i(u,v)=p_i(u)Y_i(u).
+\end{equation}
+Only \emph{tight} comparisons, those with \(Y_i(v)-Y_i(u)=1\), need carry flow. Indeed, let \(e_u\) denote the coordinate vectors. The cone generated by \(e_v-e_u\) over tight comparisons is closed because it is finitely generated. If the gradient \((p_i(u)Y_i(u))_u\) lay outside it, separation would give a direction pairing nonnegatively with each generator and negatively with the gradient. A sufficiently small step in that direction preserves all remaining strict slacks and decreases the objective. This contradicts minimality. The coefficients of the gradient in the cone give~\eqref{eq:factor}.
+
+Divide the incoming and outgoing amounts at \(u\) by \(p_i(u)\) and denote the results by \(A_i(u)\) and \(B_i(u)\), respectively. Thus \(A_i-B_i=Y_i\). Multiplying~\eqref{eq:factor} by \(Y_i(u)\) and summing gives
+\[
+ S_i:=\E Y_i^2=\sum_{u<v}f_i(u,v)\bigl(Y_i(v)-Y_i(u)\bigr)
+       =\sum_{u<v}f_i(u,v)=\E A_i=\E B_i .
+\]
+
+For an edge in coordinate \(i\) of \(P\), multiply \(f_i\) by the masses of the unchanged coordinates. The resulting flow \(F\) has incoming and outgoing amounts \(pA,pB\), where
+\[
+ A=\sum_iA_i,\quad B=\sum_iB_i,\quad
+ D_i=(A_i+B_i)/2,\quad D=\sum_iD_i,\quad S=\sum_i S_i .
+\]
+In particular \(A-B=Y\), \(|Y|\le2D\) and \(\E D=S=\E Y^2\), the last identity by independence and centering. Every edge carrying positive flow raises \(Y\) by exactly one.
+
+\newpage
+\section{From families to antichains}
+
+\subsection{Uniform bounds}
+
+All implied constants below depend only on \(L\). Each factor contains a comparable pair. Its two scores differ by at least one, so their squares sum to at least \(1/2\), and both masses are at least \(1/L\). For an upper bound, the principal-ideal representation takes values at most \(|P_i|\le L\). Finally, the incoming and outgoing amounts at each point are individually bounded by the total flow \(S_i\). Thus
+\begin{equation}\label{eq:bounds}
+ (2L)^{-1}\le S_i\le L^2,\qquad 0\le D_i\le L S_i\le L^3=:K.
+\end{equation}
+Thus \(S\) is comparable to \(n\), \(D\le 2LK S\), and \(D\) changes by at most \(K\) along an edge of \(F\). Since \(e^{-t}\le1-t/2\) for \(0\le t\le1\), Markov's inequality and independence give
+\begin{equation}\label{eq:tail}
+ \Pr(D<S/4)\le e^{S/(4K)}\prod_i\E e^{-D_i/K}
+ \le e^{S/(4K)}\prod_i e^{-S_i/(2K)}=e^{-S/(4K)} .
+\end{equation}
+
+It suffices to prove \(W_h\le(1+O_L(1/S))b_h\) for large \(S\). Write \(a=(h-1)/2\). If \(a>S/8\), the second moment bound gives \(1-b_h\le4S/h^2\le64/S\). Since \(W_h\le1\), this settles that range. We assume \(a\le S/8\) for the rest of the proof.
+
+\subsection{An auxiliary chain}
+
+Form the product \(\widetilde P=P\times\{-a,-a+1,\ldots,a\}\), with consecutive positions one unit apart even when \(a\) is a half-integer. Give each \((x,c)\) mass \(p(x)\), so the total mass is \(h\).
+
+The maximum antichain mass in \(\widetilde P\) is exactly \(W_h\). Projection onto \(P\) is injective on an antichain, and positions must strictly decrease along any chain of projected points. Conversely, given an \(h\)-family, let \(\ell(x)\) be the largest number of points on a chain in the family ending at \(x\). Assign position \(a+1-\ell(x)\) to \(x\). Whenever \(x<y\) in the family, \(\ell(y)\ge\ell(x)+1\), so the lifted points form an antichain of the same mass.
+
+Set \(Z(x,c)=Y(x)+c\). Every half-open unit interval of \(Z\) gives an antichain and thus carries mass at most \(W_h\). The central interval \([-1/2,1/2)\) has mass exactly \(b_h\), since the corresponding intervals \([-1/2-c,1/2-c)\) of \(Y\) tile \([-h/2,h/2)\).
+
+\subsection{A bound for an arbitrary upward flow}
+
+For any nonnegative upward flow on a finite order, let \(i(z),o(z)\) denote its incoming and outgoing amounts. For every antichain \(T\),
+\begin{equation}\label{eq:cut}
+ \sum_{z\in T}\max\{i(z),o(z)\}\le \sum_z (i(z)-o(z))_+,
+ \qquad t_+=\max(t,0).
+\end{equation}
+Indeed, sum \(i-o\) over the strict upper set of \(T\). This counts all flow entering that set, including all flow out of \(T\). The set is disjoint from \(T\), so adding the positive divergences on \(T\) proves~\eqref{eq:cut}.
+
+We want the left side to dominate nearly all the mass of \(T\). If \(i-o\) also changes sign near \(Z=1/2\), the right side will be close to the flow across that cut. With steps of one, all such flow leaves the central interval.
+
+\newpage
+\section{Choosing the flow at each position}
+
+Let \(d(x)=\max\{D(x),S/4\}\). At position \(c\), scale each horizontal edge of \(F\) by \(r_c(d)\) evaluated at its tail, and send \(p(x)w_c(d)\) vertically from \((x,c)\) to \((x,c+1)\). We seek the balance
+\begin{equation}\label{eq:balance}
+ w_c=1-(d+c/2)r_c,\qquad w_{c-1}=1-(d-c/2)r_c .
+\end{equation}
+Indeed, \(B=D-Y/2\) and \(A=D+Y/2\). When \(d=D\), adding the first vertical amount per unit mass to \(B r_c\) gives \(1-Zr_c/2\). Adding the second to \(A r_c\) gives \(1+Zr_c/2\). The only discrepancy in this calculation comes from evaluating the incoming horizontal multipliers at their tails.
+
+The two expressions for a shared vertical edge agree precisely when
+\[
+ (2d+c)r_c=(2d-c-1)r_{c+1}\qquad(c<a).
+\]
+Starting from \(w_a=0\) at the upper boundary gives the symmetric solution
+\begin{equation}\label{eq:mult}
+ r_c(d)=\frac{1}{d+a/2}\prod_{t=|c|}^{a-1}\frac{2d-t-1}{2d+t}.
+\end{equation}
+The index advances by one and an empty product is one. Cancellation checks the recurrence for \(c\ge0\), reflection for \(c\le-1\), and symmetry for \(c=-1/2\). The other boundary value \(w_{-a-1}\) is zero. As \(t+1\le a\le S/8\) and \(d\ge S/4\), every factor lies in \((0,1]\). Hence \(0<r_c\le1/(d+a/2)\) and \(0\le w_c\le1\).
+
+Write \(I=i/p(x)\) and \(O=o/p(x)\) at \((x,c)\), and abbreviate \(r_c=r_c(d(x))\). For \(D(x)\ge S/4\), the resulting flow satisfies
+\begin{equation}\label{eq:IO}
+ O=1-Zr_c/2,\qquad I=1+Zr_c/2+\eta,\qquad
+ \eta=\sum_{x'}\frac{F(x',x)}{p(x)}\bigl(r_c(d(x'))-r_c\bigr).
+\end{equation}
+Here \(x'\) ranges over horizontal predecessors. At every point both \(I\) and \(O\) are bounded in terms of \(L\) alone because \(A,B\le2D=O_L(S)\), \(r_c\le4/S\) and the vertical amounts per unit mass are at most one.
+
+\subsection{Variation across an edge}
+
+Put \(u=(a^2-c^2)/S\). For some \(\kappa>0\) depending only on \(L\), throughout the range \(S/4\le d\le 2LK S\),
+\begin{equation}\label{eq:deriv}
+ r_c(d)\le(4/S)e^{-\kappa u},\qquad
+ |\partial_d\log r_c(d)|=O_L((1+u)/S).
+\end{equation}
+In~\eqref{eq:mult} each factor is \(1-(2t+1)/(2d+t)\), and \(\sum_t(2t+1)=a^2-c^2\). Bounding \(\log(1-s)\le-s\) gives the first estimate. Each factor has logarithmic derivative
+\[
+ \frac{2(2t+1)}{(2d-t-1)(2d+t)} .
+\]
+Both denominator terms are between \(3S/8\) and \((4LK+1)S\). Summing and including the prefactor, whose logarithmic derivative has absolute value at most \(4/S\), proves the second estimate.
+
+\newpage
+\section{The error at the central cut}
+
+On a horizontal edge \(x'\to x\) the value of \(d\) changes by at most \(K\). By~\eqref{eq:deriv} the change in \(\log r_c\) is \(O_L((1+u)/S)\), uniformly bounded since \(u\le S/64\). The exponential function has bounded derivative on this range, so
+\[
+ \left|\frac{r_c(d(x'))}{r_c(d(x))}-1\right|\le C_0(1+u)/S .
+\]
+The weights \(F(x',x)/p(x)\) in~\eqref{eq:IO} sum to \(A(x)=O_L(S)\). Using also the exponential decay in~\eqref{eq:deriv}, we obtain
+\begin{equation}\label{eq:eta}
+ |\eta|\le C_1(1+u)r_c\le C_2/S .
+\end{equation}
+
+Call a point exceptional if \(D<S/4\) and ordinary otherwise. By~\eqref{eq:tail} the total exceptional mass in the lift is at most \(h e^{-S/(4K)}=O_L(W_h/S)\). To see the last bound, recall \(h\le1+S/4\). Also \(|Y|\le2D=O_L(S)\) places the original mass in \(O_L(S)\) unit intervals, each an antichain. At least one has mass \(\gg_L1/S\), so \(W_h\ge W_1\gg_L1/S\).
+
+\subsection{Mass on an antichain and flow across the cut}
+
+Take an antichain \(T\) of mass \(W_h\) in \(\widetilde P\). At ordinary points, use \(I\) when \(Z\ge0\) and \(O\) when \(Z<0\). Equations~\eqref{eq:IO} and~\eqref{eq:eta} give \(\max(I,O)\ge1-C_2/S\). Discarding exceptional points costs \(O_L(W_h/S)\), so the left side of~\eqref{eq:cut} is at least \(W_h-O_L(W_h/S)\).
+
+Now sum \(i-o\) over \(Z\ge1/2\). Every used edge raises \(Z\) by exactly one. The sum therefore equals the outgoing flow of the interval \([-1/2,1/2)\). There \(O\le 1+1/S\) at ordinary points by~\eqref{eq:IO} and \(r_c\le4/S\). Since \(O\) is bounded everywhere, the crossing flow is at most \((1+1/S)b_h+O_L(W_h/S)\).
+
+\subsection{Divergence on the wrong side}
+
+Put \(V=I-O\). The excess of the right side of~\eqref{eq:cut} over the crossing flow is the sum, weighted by \(p(x)\), of
+\[
+ R=\ind_{\{Z<1/2\}}(V)_+ + \ind_{\{Z\ge1/2\}}(-V)_+ .
+\]
+Exceptional points contribute \(O_L(W_h/S)\). Elsewhere \(V=Zr_c+\eta\). For \(Z<0\) or \(Z\ge1/2\), a positive \(R\) requires \(|Z|r_c\le|\eta|\). In the remaining range \(0\le Z<1/2\), the bound \(|Z|\le1/2\) suffices. Thus~\eqref{eq:eta} gives, whenever \(R>0\),
+\[
+ |Z|\le C_3(1+u),\qquad
+ R\le C_4(1+u)r_c\le\frac{C_5}{S}e^{-\kappa'|Z|}.
+\]
+Indeed, \((1+u)e^{-\kappa u/2}\) is bounded, and \(u\ge |Z|/C_3-1\) gives the last estimate with \(\kappa'=\kappa/(2C_3)\).
+
+Each interval \(j\le Z<j+1\), \(j\in\mathbb Z\), has mass at most \(W_h\). On it \(|Z|\ge |j|-1\). The sum of \(e^{-\kappa'|j|}\) over all integers is finite, so the entire excess is \(O_L(W_h/S)\), uniformly in \(h\). Substituting in~\eqref{eq:cut}, we find
+\[
+ W_h-O_L(W_h/S)\le(1+1/S)b_h+O_L(W_h/S).
+\]
+As \(b_h\le W_h\), we have \((1-C_6/S)W_h\le b_h\). For \(S\ge2C_6\) this gives \(W_h\le(1+2C_6/S)b_h\). Since \(S\ge n/(2L)\), enlarging \(C(L)\) to cover the threshold and the error proves~\eqref{eq:main}. \(\square\)
+
+\newpage
+\section{Sharpness for the prescribed band}\label{sec:sharp}
+
+Let each factor consist of a minimum below four incomparable maximal elements, with probability \(1/5\) at each of the five points. Give the minimum rank zero and the other points rank one. By symmetry the centered representation is constant on the four maximal elements. Its variance is \(4/25\) times the square of the gap between the two scores. The smallest feasible gap is one, so \(Y_i\) is rank minus \(4/5\).
+
+For three factors, \(Y\) is the total rank minus \(12/5\). The band \([-1/2,1/2)\) selects rank two, with \(\binom32 4^2=48\) points. Rank three is another antichain and has \(4^3=64\) points. This difference persists at a smaller relative scale in arbitrarily large products.
+
+Indeed, take \(n=5k+3\) and \(h=1\). The mean rank is \(4n/5=4k+12/5\), so \(\mathcal B_1\) selects rank \(4k+2\). Choosing the coordinates of rank one and then their maximal elements gives
+\[
+ \frac{W_1}{b_1}
+ \ \ge\ \frac{\binom n{4k+3}4^{4k+3}}{\binom n{4k+2}4^{4k+2}}
+ \ =\ \frac{4(k+1)}{4k+3}
+ \ =\ 1+\frac1{4k+3}.
+\]
+Thus no uniform \(o(1/n)\) relative error is possible for the specified band, already for \(L=5\). This calculation concerns the centered interval. If translations are allowed, a shift can include the competing level instead.
+
+\section{Formal statement and authorship}
+
+The \href{https://github.com/OneMoreCupOfCoffee/central-bands/releases/tag/v1}{Lean 4 supplement} gives a stand-alone statement, \texttt{Review.question}, in \texttt{Question.lean}. It compares the second moment of each centered score with the variance of every feasible representation, then quantifies over all positive integer heights. It tests families against every chain in the product order. Comparing every such family with the prescribed band is equivalent to the upper bound in~\eqref{eq:main}, since the product is finite.
+
+The theorem \texttt{Review.certified} in \texttt{Seal.lean} proves this statement. The formal proof uses explicit constants and retains a common correction to the incoming and outgoing amounts when \(D<S/4\). The proof here estimates that exceptional set separately. The sharpness calculation in Section~\ref{sec:sharp} is a written argument outside the formal theorem.
+
+\textbf{Contributions and AI assistance.}
+Nicholas Beauchamp directed the research and requested formal verification. OpenAI Codex developed the mathematical argument, wrote the Lean formalization and drafted and revised the manuscript. Anthropic's Claude reviewed earlier material and reported numerical checks of a normal approximation for products of chains. Those checks concerned special cases and play no role in the proof.
+
+\begin{thebibliography}{4}
+\small
+\bibitem{EK} K. Engel and N. N. Kuzjurin,
+\doi{10.1016/0097-3165(84)90054-2}{An asymptotic formula for the maximum size of an \(h\)-family in products of partially ordered sets},
+\emph{J. Combin.\ Theory Ser.\ A} \textbf{37} (1984), 337--347.
+\bibitem{EK85} K. Engel and N. N. Kuzjurin,
+\doi{10.1007/BF02579244}{About the ratio of the size of a maximum antichain to the size of a maximum level in finite partially ordered sets},
+\emph{Combinatorica} \textbf{5} (1985), 301--309.
+\bibitem{E86} K. Engel,
+\doi{10.1016/S0195-6698(86)80003-8}{Optimal representations of partially ordered sets and a limit Sperner theorem},
+\emph{European J. Combin.} \textbf{7} (1986), 287--302.
+\bibitem{E97} K. Engel,
+\doi{10.1017/CBO9780511574719.008}{Limit theorems and asymptotic estimates},
+in \emph{Sperner Theory}, Cambridge University Press, 1997, \S7.2, Theorems 7.2.1 and 7.2.3.
+\end{thebibliography}
+\end{document}
